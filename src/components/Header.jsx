@@ -20,7 +20,7 @@ export {Header};
 const Container =styled.div`
     padding: 0 4rem;
     img{
-        height: 10rem;
+        height: 5rem;
     }
     button{
         padding: 0.5rem 1rem;

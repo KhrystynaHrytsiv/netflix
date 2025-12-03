@@ -1,3 +1,5 @@
 export * from './Login'
 export * from './Signup'
 export * from './Netflix'
+export * from './Player'
+export * from  './Movies'
