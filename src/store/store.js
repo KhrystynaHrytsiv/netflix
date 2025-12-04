@@ -44,27 +44,16 @@ const getRawData = async (api, genres, paging = false) => {
 export const fetchDataByGenre = createAsyncThunk(
     "netflix/genre",
     async ({ genre, type }, thunkAPI) => {
-        const {
-            netflix: { genres },
-        } = thunkAPI.getState();
-        return getRawData(
-            `${baseUrl}/discover/${type}?api_key=${API_KEY}&with_genres=${genre}`,
-            genres
-        );
+        const {netflix: { genres }} = thunkAPI.getState();
+        return getRawData(`${baseUrl}/discover/${type}?api_key=${API_KEY}&with_genres=${genre}`, genres);
     }
 );
 
 export const fetchMovies = createAsyncThunk(
     "netflix/trending",
     async ({ type }, thunkAPI) => {
-        const {
-            netflix: { genres },
-        } = thunkAPI.getState();
-        return getRawData(
-            `${baseUrl}/trending/${type}/week?api_key=${API_KEY}`,
-            genres,
-            true
-        );
+        const {netflix: { genres }} = thunkAPI.getState();
+        return getRawData(`${baseUrl}/trending/${type}/week?api_key=${API_KEY}`, genres, true);
     }
 );
 

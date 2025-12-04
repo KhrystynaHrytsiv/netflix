@@ -28,7 +28,7 @@ const Netflix = () => {
         if (genresLoaded) {
             dispatch(fetchMovies({type: 'all'}))
         }
-    }, [genresLoaded]);
+    }, [dispatch, genresLoaded]);
 
 
     window.onscroll = () => {

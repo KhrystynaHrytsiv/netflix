@@ -26,7 +26,7 @@ const Movies = () => {
         if (genresLoaded) {
             dispatch(fetchMovies({type: 'movies'}))
         }
-    }, [genresLoaded]);
+    }, [dispatch, genresLoaded]);
 
     onAuthStateChanged(firebaseAuth, (currentUser)=>{
         // if(currentUser) navigate('/')
@@ -42,7 +42,7 @@ const Movies = () => {
                 <Navbar isScrolled={isScrolled}/>
             </div>
             <div className="data">
-            <SelectGenre genres={genres}/>
+            <SelectGenre genres={genres} type='movie'/>
                 {movies.length ? <Slider movies={movies}/> : <NotAvailable/>}
             </div>
         </Container>

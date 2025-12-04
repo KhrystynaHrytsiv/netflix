@@ -1,5 +1,5 @@
 import {createBrowserRouter} from "react-router";
-import {Login, Netflix, Player, Signup, Movies} from "./pages";
+import {Login, Netflix, Player, Signup, Movies, TVShows} from "./pages";
 
 
 const router = createBrowserRouter([
@@ -7,7 +7,8 @@ const router = createBrowserRouter([
     {path: '/signup', element: <Signup/>},
     {path: '/', element: <Netflix/>},
     {path: 'player', element: <Player/>},
-    {path: '/movies', element:<Movies/>}
+    {path: '/movies', element:<Movies/>},
+    {path: '/tv', element:<TVShows/>}
 ]);
 
 export {router}
