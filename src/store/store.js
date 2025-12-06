@@ -30,6 +30,13 @@ const createArrayFromRawData = (array, moviesArray, genres) => {
     });
 };
 
+export const fetchMovies = createAsyncThunk(
+    "netflix/trending",
+    async ({ type }, thunkAPI) => {
+        const {netflix: { genres }} = thunkAPI.getState();
+        return getRawData(`${baseUrl}/trending/${type}/week?api_key=${API_KEY}`, genres, true);
+    }
+);
 const getRawData = async (api, genres, paging = false) => {
     const moviesArray = [];
     for (let i = 1; moviesArray.length < 60 && i < 10; i++) {
@@ -49,13 +56,14 @@ export const fetchDataByGenre = createAsyncThunk(
     }
 );
 
-export const fetchMovies = createAsyncThunk(
-    "netflix/trending",
-    async ({ type }, thunkAPI) => {
-        const {netflix: { genres }} = thunkAPI.getState();
-        return getRawData(`${baseUrl}/trending/${type}/week?api_key=${API_KEY}`, genres, true);
+export const getUserLikedMovies = createAsyncThunk(
+    "netflix/getLiked",
+    async (email)=>{
+        const {data:{movies}} = await axios.get(`https://localhost:5000/api/user/liked/${email}`)
+        return movies
     }
 );
+
 
 
 
@@ -71,6 +79,9 @@ const NetflixSlice = createSlice({
             state.movies = action.payload;
         });
         builder.addCase(fetchDataByGenre.fulfilled, (state, action) => {
+            state.movies = action.payload;
+        });
+        builder.addCase(getUserLikedMovies.fulfilled, (state, action) => {
             state.movies = action.payload;
         });
 
