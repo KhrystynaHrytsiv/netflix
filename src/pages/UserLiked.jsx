@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {useNavigate} from "react-router";
 import {useDispatch, useSelector} from "react-redux";
-import {fetchMovies, getGenres, getUserLikedMovies} from "../store/store";
+import {getUsersLikedMovies} from "../store/store";
 import {onAuthStateChanged} from "firebase/auth";
 import {firebaseAuth} from "../utils/firebase-config";
 import styled from "styled-components";
@@ -10,24 +10,17 @@ import Card from "../components/Card";
 
 const UserLiked = () => {
     const [isScrolled, setIsScrolled] = useState(false)
+    const [email, setEmail] = useState(undefined)
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const movies = useSelector((state) => state.netflix.movies);
-    const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
-    const genres = useSelector(state => state.netflix.genres);
-    const [email, setEmail] = useState(undefined)
 
     useEffect(() => {
        if (email){
-           dispatch(getUserLikedMovies(email))
+           dispatch(getUsersLikedMovies(email))
        }
-    }, [dispatch]);
+    }, [email, dispatch]);
 
-    useEffect(() => {
-        if (genresLoaded) {
-            dispatch(fetchMovies({type: 'movies'}))
-        }
-    }, [dispatch, genresLoaded]);
 
     onAuthStateChanged(firebaseAuth, (currentUser)=>{
         if(currentUser) setEmail(currentUser.email);
@@ -54,4 +47,20 @@ const UserLiked = () => {
 };
 
 export {UserLiked};
-const Container = styled.div``
+const Container = styled.div`
+    .content{
+        margin: 2.3rem;
+        margin-top: 8rem;
+        gap: 3rem;
+        h1{
+            margin-left: 3rem;
+            
+        }
+        .grid{
+            flex-wrap: wrap;
+            gap: 1rem;
+            
+        }
+    }
+
+`

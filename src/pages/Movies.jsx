@@ -12,6 +12,7 @@ import {SelectGenre} from "../components/SelectGenre";
 
 const Movies = () => {
     const [isScrolled, setIsScrolled] = useState(false)
+    const [user, setUser] = useState(undefined)
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const movies = useSelector((state) => state.netflix.movies);
@@ -24,12 +25,13 @@ const Movies = () => {
 
     useEffect(() => {
         if (genresLoaded) {
-            dispatch(fetchMovies({type: 'movies'}))
+            dispatch(fetchMovies({genres, type: 'movies'}))
         }
     }, [dispatch, genresLoaded]);
 
     onAuthStateChanged(firebaseAuth, (currentUser)=>{
-        if(currentUser) navigate('/')
+        if (currentUser) setUser(currentUser.uid);
+        else navigate("/login");
     })
 
     window.onscroll = () => {

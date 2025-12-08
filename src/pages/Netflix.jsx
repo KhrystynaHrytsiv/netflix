@@ -11,7 +11,6 @@ import {fetchMovies, getGenres} from "../store/store";
 import Slider from "../components/Slider";
 
 
-
 const Netflix = () => {
     const [isScrolled, setIsScrolled] = useState(false)
     const navigate = useNavigate();
