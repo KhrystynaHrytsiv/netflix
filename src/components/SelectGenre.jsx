@@ -5,7 +5,7 @@ import {fetchDataByGenre} from "../store/store";
 
 const SelectGenre = ({genres, type}) => {
     const dispatch = useDispatch();
-    console.log(genres);
+
     return (
         <Select className='flex' onChange={e=>dispatch(fetchDataByGenre({genre: e.target.value, type})) }>
             {genres.map((genre)=>{

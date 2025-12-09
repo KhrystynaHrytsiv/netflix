@@ -4,32 +4,34 @@ import {fetchMovies, getGenres} from "../store/store";
 import {onAuthStateChanged} from "firebase/auth";
 import {firebaseAuth} from "../utils/firebase-config";
 import styled from "styled-components";
-import {Navbar} from "../components/Navbar";
-import Slider from "../components/Slider";
-import {NotAvailable} from "../components/NotAvailable";
-import {SelectGenre} from "../components/SelectGenre";
+import {Navbar, NotAvailable, SelectGenre, Slider} from "../components";
+
+import {useNavigate} from "react-router";
 
 const TVShows = () => {
     const [isScrolled, setIsScrolled] = useState(false)
-    // const navigate = useNavigate();
+    const [, setUser] = useState(undefined);
+    const navigate = useNavigate();
     const dispatch = useDispatch();
     const movies = useSelector((state) => state.netflix.movies);
     const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
     const genres = useSelector(state => state.netflix.genres);
 
     useEffect(() => {
-        dispatch(getGenres())
+        if (!genres.length) dispatch(getGenres());
     }, [dispatch]);
 
     useEffect(() => {
         if (genresLoaded) {
-            dispatch(fetchMovies({type: 'tv'}))
+            dispatch(fetchMovies({ genres, type: "tv" }));
         }
     }, [dispatch, genresLoaded]);
 
-    onAuthStateChanged(firebaseAuth, (currentUser)=>{
-        // if(currentUser) navigate('/')
-    })
+
+    onAuthStateChanged(firebaseAuth, (currentUser) => {
+        if (currentUser) setUser(currentUser.uid);
+        else navigate("/login");
+    });
 
     window.onscroll = () => {
         setIsScrolled(window.pageYOffset === 0 ? false : true);

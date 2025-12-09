@@ -4,11 +4,10 @@ import movieLogo from '../assets/image-marvel-studios-logo-disney-wiki-18.png'
 import {FaPlay} from "react-icons/fa";
 import {AiOutlineInfoCircle} from "react-icons/ai";
 import styled from "styled-components";
-import {Navbar} from "../components/Navbar";
 import {useNavigate} from "react-router";
 import {useDispatch, useSelector} from "react-redux";
+import {Navbar, Slider} from "../components";
 import {fetchMovies, getGenres} from "../store/store";
-import Slider from "../components/Slider";
 
 
 const Netflix = () => {
@@ -18,14 +17,13 @@ const Netflix = () => {
     const movies = useSelector((state) => state.netflix.movies);
     const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
 
-
     useEffect(() => {
         dispatch(getGenres())
     }, [dispatch]);
 
     useEffect(() => {
         if (genresLoaded) {
-            dispatch(fetchMovies({type: 'all'}))
+            dispatch(fetchMovies({type: 'movie'}))
         }
     }, [dispatch, genresLoaded]);
 

@@ -5,14 +5,12 @@ import {fetchMovies, getGenres} from "../store/store";
 import {onAuthStateChanged} from "firebase/auth";
 import {firebaseAuth} from "../utils/firebase-config";
 import styled from "styled-components";
-import {Navbar} from "../components/Navbar";
-import Slider from "../components/Slider";
-import {NotAvailable} from "../components/NotAvailable";
-import {SelectGenre} from "../components/SelectGenre";
+import {Navbar, NotAvailable, SelectGenre, Slider} from "../components";
+
 
 const Movies = () => {
     const [isScrolled, setIsScrolled] = useState(false)
-    const [user, setUser] = useState(undefined)
+    const [, setUser] = useState(undefined)
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const movies = useSelector((state) => state.netflix.movies);
@@ -20,14 +18,14 @@ const Movies = () => {
     const genres = useSelector(state => state.netflix.genres);
 
     useEffect(() => {
-        dispatch(getGenres())
+     dispatch(getGenres())
     }, [dispatch]);
 
     useEffect(() => {
         if (genresLoaded) {
-            dispatch(fetchMovies({genres, type: 'movies'}))
+            dispatch(fetchMovies({genres, type: 'movie'}))
         }
-    }, [dispatch, genresLoaded]);
+    }, [genresLoaded, genres, dispatch]);
 
     onAuthStateChanged(firebaseAuth, (currentUser)=>{
         if (currentUser) setUser(currentUser.uid);

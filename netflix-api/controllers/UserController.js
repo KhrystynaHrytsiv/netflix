@@ -6,7 +6,7 @@ module.exports.addToLikedMovies = async (req, res)=>{
       const user = await User.findOne({email});
       if(user){
           const {likedMovies} = user;
-          const moviesAlreadyLiked = likedMovies.find(({id})=>(id === data.id));
+          const moviesAlreadyLiked = likedMovies.find(({id})=> id === data.id);
           if(!moviesAlreadyLiked){
               await User.findByIdAndUpdate(user._id,
                   {likedMovies: [...user.likedMovies, data]},
@@ -24,7 +24,7 @@ module.exports.getLikedMovies = async(req, res)=>{
       const {email} = req.params;
       const user = await User.findOne({email});
       if (user){
-          res.json({msg:'success', movies: user.likedMovies})
+          return res.json({msg:'success', movies: user.likedMovies})
       } else
           return res.json({msg: 'User with given email not found.'})
     }catch (e) {
@@ -32,19 +32,26 @@ module.exports.getLikedMovies = async(req, res)=>{
     }
 }
 
-module.exports.removeFromLikedMovies = async (req, res)=>{
-    try{
-        const {email, movieId} = req.body;
-        const user = await User.findOne({email});
-        if(user) {
-            const {likedMovies} = user;
-            const movieIndex = likedMovies.findIndex(({id}) => (id === movieId))
-            if(!movieIndex) res.status(400).send({msg: 'Movie not found'})
-            likedMovies.splice(movieIndex, 1)
-                await User.findByIdAndUpdate(user._id, {likedMovies}, {new: true});
-            return res.json({msg: 'Movie deleted', movies : likedMovies})
-        }
-    }catch (e) {
-        return res.json({msg:'Error deleting movie'})
+
+module.exports.removeFromLikedMovies = async (req, res) => {
+    try {
+        const { email, movieId } = req.body;
+        const user = await User.findOne({ email });
+        if (user) {
+            const movies = user.likedMovies;
+            const movieIndex = movies.findIndex(({ id }) => id === movieId);
+            if (!movieIndex) {
+                res.status(400).send({ msg: "Movie not found." });
+            }
+            movies.splice(movieIndex, 1);
+            await User.findByIdAndUpdate(
+                user._id,
+                {likedMovies: movies,},
+                { new: true }
+            );
+            return res.json({ msg: "Movie successfully removed.", movies });
+        } else return res.json({ msg: "User with given email not found." });
+    } catch (error) {
+        return res.json({ msg: "Error removing movie to the liked list" });
     }
-}
+};

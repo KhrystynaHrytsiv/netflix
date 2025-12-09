@@ -1,9 +1,10 @@
 import React, {useRef, useState} from 'react';
 import styled from "styled-components";
 import {AiOutlineLeft, AiOutlineRight} from "react-icons/ai";
-import Card from "./Card";
+import {Card} from "./Card";
 
-export default React.memo(function CardSlider({ data, title }) {
+
+const CardSlider =({ data, title }) =>{
     const [showControls, setShowControls] = useState(false)
     const [sliderPosition, setSliderPosition] = useState(0)
     const listRef = useRef();
@@ -40,7 +41,9 @@ export default React.memo(function CardSlider({ data, title }) {
             </div>
         </Container>
     );
-})
+};
+
+export {CardSlider}
 
 const Container = styled.div`
     gap: 1rem;

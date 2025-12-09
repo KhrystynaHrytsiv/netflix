@@ -12,9 +12,7 @@ import axios from "axios";
 import {useDispatch} from "react-redux";
 import {removeMovieFromLiked} from "../store/store";
 
-
-
-export default React.memo(function Card ({movieData, isLiked=false}) {
+const Card = ({movieData, isLiked=false}) => {
     const [isHovered, setIsHovered] = useState(false);
     const [email, setEmail] = useState(undefined)
     const navigate = useNavigate();
@@ -57,9 +55,7 @@ export default React.memo(function Card ({movieData, isLiked=false}) {
                             </div>
                         </div>
                         <div className="genres flex">
-                            <ul className='flex'>{movieData.genres.map((genre)=>
-                                <li key={genre}>{genre}</li>
-                            )}</ul>
+                            <ul className='flex'>{movieData.genres.map(genre=> <li>{genre}</li>)}</ul>
                         </div>
                     </div>
                 </div>
@@ -67,8 +63,8 @@ export default React.memo(function Card ({movieData, isLiked=false}) {
 
         </Container>
     );
-})
-
+}
+export {Card}
 const Container = styled.div`
 max-width: 230px;
     width: 230px;

@@ -5,8 +5,8 @@ import {getUsersLikedMovies} from "../store/store";
 import {onAuthStateChanged} from "firebase/auth";
 import {firebaseAuth} from "../utils/firebase-config";
 import styled from "styled-components";
-import {Navbar} from "../components/Navbar";
-import Card from "../components/Card";
+import {Navbar, Card} from "../components";
+
 
 const UserLiked = () => {
     const [isScrolled, setIsScrolled] = useState(false)
@@ -37,9 +37,7 @@ const UserLiked = () => {
             <div className="content flex column">
                 <h1>My list</h1>
                 <div className="grid flex">
-                    {movies.map((movie, index)=>{
-                        return <Card movieData={movie} index={index} key={movie.id} isLiked={true}/>
-                    })}
+                    {movies.map((movie, index)=><Card movieData={movie} index={index} key={movie.id} isLiked={true}/>)}
                 </div>
             </div>
         </Container>

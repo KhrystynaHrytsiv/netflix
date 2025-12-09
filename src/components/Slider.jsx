@@ -1,8 +1,7 @@
 import React from 'react';
-import CardSlider from "./CardSlider";
+import {CardSlider} from "./CardSlider";
 
-
-export default React.memo(function Slider ({movies}) {
+const Slider = ({movies}) =>{
     const getMoviesFromRange=(from, to)=>{
         return movies.slice(from, to)
     }
@@ -16,4 +15,5 @@ export default React.memo(function Slider ({movies}) {
             <CardSlider title='Epics' data={getMoviesFromRange(50, 60)}/>
         </div>
     );
-})
+}
+export {Slider}
