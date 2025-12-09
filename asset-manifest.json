@@ -1,0 +1,42 @@
+{
+  "files": {
+    "main.css": "/netflix/static/css/main.f779e001.css",
+    "main.js": "/netflix/static/js/main.faf8c4b9.js",
+    "reactPlayerHls.js": "/netflix/static/js/reactPlayerHls.5d2aaa47.chunk.js",
+    "reactPlayerDash.js": "/netflix/static/js/reactPlayerDash.06fea377.chunk.js",
+    "reactPlayerMux.js": "/netflix/static/js/reactPlayerMux.88a85926.chunk.js",
+    "reactPlayerYouTube.js": "/netflix/static/js/reactPlayerYouTube.01cbca88.chunk.js",
+    "reactPlayerVimeo.js": "/netflix/static/js/reactPlayerVimeo.9e0db7aa.chunk.js",
+    "reactPlayerWistia.js": "/netflix/static/js/reactPlayerWistia.e07d285a.chunk.js",
+    "reactPlayerSpotify.js": "/netflix/static/js/reactPlayerSpotify.118f7225.chunk.js",
+    "reactPlayerTwitch.js": "/netflix/static/js/reactPlayerTwitch.ae2a49d3.chunk.js",
+    "reactPlayerTiktok.js": "/netflix/static/js/reactPlayerTiktok.bb76c4e0.chunk.js",
+    "reactPlayerPreview.js": "/netflix/static/js/reactPlayerPreview.96736c4f.chunk.js",
+    "static/js/416.230d9c26.chunk.js": "/netflix/static/js/416.230d9c26.chunk.js",
+    "static/js/365.8c350e88.chunk.js": "/netflix/static/js/365.8c350e88.chunk.js",
+    "static/js/788.e04431e4.chunk.js": "/netflix/static/js/788.e04431e4.chunk.js",
+    "static/media/avengers.jpg": "/netflix/static/media/avengers.e7d063abd4a049464f56.jpg",
+    "static/media/background.jpg": "/netflix/static/media/background.7446368f706a4d232461.jpg",
+    "static/media/image-marvel-studios-logo-disney-wiki-18.png": "/netflix/static/media/image-marvel-studios-logo-disney-wiki-18.146eadece94566205d67.png",
+    "index.html": "/netflix/index.html",
+    "main.f779e001.css.map": "/netflix/static/css/main.f779e001.css.map",
+    "main.faf8c4b9.js.map": "/netflix/static/js/main.faf8c4b9.js.map",
+    "reactPlayerHls.5d2aaa47.chunk.js.map": "/netflix/static/js/reactPlayerHls.5d2aaa47.chunk.js.map",
+    "reactPlayerDash.06fea377.chunk.js.map": "/netflix/static/js/reactPlayerDash.06fea377.chunk.js.map",
+    "reactPlayerMux.88a85926.chunk.js.map": "/netflix/static/js/reactPlayerMux.88a85926.chunk.js.map",
+    "reactPlayerYouTube.01cbca88.chunk.js.map": "/netflix/static/js/reactPlayerYouTube.01cbca88.chunk.js.map",
+    "reactPlayerVimeo.9e0db7aa.chunk.js.map": "/netflix/static/js/reactPlayerVimeo.9e0db7aa.chunk.js.map",
+    "reactPlayerWistia.e07d285a.chunk.js.map": "/netflix/static/js/reactPlayerWistia.e07d285a.chunk.js.map",
+    "reactPlayerSpotify.118f7225.chunk.js.map": "/netflix/static/js/reactPlayerSpotify.118f7225.chunk.js.map",
+    "reactPlayerTwitch.ae2a49d3.chunk.js.map": "/netflix/static/js/reactPlayerTwitch.ae2a49d3.chunk.js.map",
+    "reactPlayerTiktok.bb76c4e0.chunk.js.map": "/netflix/static/js/reactPlayerTiktok.bb76c4e0.chunk.js.map",
+    "reactPlayerPreview.96736c4f.chunk.js.map": "/netflix/static/js/reactPlayerPreview.96736c4f.chunk.js.map",
+    "416.230d9c26.chunk.js.map": "/netflix/static/js/416.230d9c26.chunk.js.map",
+    "365.8c350e88.chunk.js.map": "/netflix/static/js/365.8c350e88.chunk.js.map",
+    "788.e04431e4.chunk.js.map": "/netflix/static/js/788.e04431e4.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f779e001.css",
+    "static/js/main.faf8c4b9.js"
+  ]
+}
